@@ -1,0 +1,12 @@
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+Estimador & \multicolumn{2}{c}{RMSE} & \multicolumn{2}{c}{Reducción del filtro [\%]} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+ & $V$ [m$^3$] & $e$ [m$^3$/s] & en $V$ & en $e$ \\
+\midrule
+Medición cruda\textsuperscript{a} & 10{,}0 & 14{,}2 & $+$74{,}4 [$+$72{,}6;\,$+$76{,}0] & $+$99{,}4 [$+$99{,}3;\,$+$99{,}5] \\
+Media móvil & 5{,}46 & --- & $+$53{,}2 [$+$50{,}2;\,$+$56{,}2] & --- \\
+Regresión local & 2{,}48 & 0{,}0852 & $-$3{,}2 [$-$5{,}3;\,$-$0{,}8] & $+$2{,}2 [$+$1{,}5;\,$+$2{,}9] \\
+Filtro de Kalman & 2{,}56 & 0{,}0833 & --- & --- \\
+\bottomrule
+\end{tabular}

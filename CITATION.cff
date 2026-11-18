@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Si usas este código, cítalo con estos datos."
+title: "Módulo de estimación de estados con filtro de Kalman para la tolva de un chancador primario"
+type: software
+authors:
+  - family-names: "Prado Correa"
+    given-names: "Daniel Alejandro"
+    affiliation: "Universidad Andrés Bello"
+version: "0.2.0"
+date-released: "2026-11-17"
+license: MIT
+keywords:
+  - "filtro de Kalman"
+  - "gemelo digital"
+  - "chancado primario"
+  - "estimación de estados"
+  - "simulación Monte Carlo"

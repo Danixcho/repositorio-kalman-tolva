@@ -1,0 +1,2 @@
+04407f4acce0c57e11d60d5aca6d9e46  resultados.json
+4bce9929c0ed42a519d218077b77303a  series.json

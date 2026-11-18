@@ -1,0 +1,227 @@
+{
+  "parametros": {
+    "dt": 1.0,
+    "N": 1000,
+    "M": 50,
+    "semilla": 42,
+    "q_volumen": 0.01,
+    "q_tasa": 0.0001,
+    "r_sensor": 5.0,
+    "V0": 15.0,
+    "Vdot0": -0.8,
+    "V0_filtro": 15.0,
+    "Vdot0_filtro": 0.0,
+    "p0_volumen": 10.0,
+    "p0_tasa": 1.0,
+    "caudal_camion": 4.5,
+    "ventanas_camion": [
+      [
+        10,
+        55
+      ],
+      [
+        255,
+        300
+      ],
+      [
+        505,
+        550
+      ],
+      [
+        755,
+        800
+      ]
+    ]
+  },
+  "entorno": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "plataforma": "Linux-6.18.44-fc-v595-x86_64-with-glibc2.39"
+  },
+  "resultados": {
+    "mse_scada_V_medio": 4.965965325955023,
+    "mse_kf_V_medio": 0.5178729072107423,
+    "mse_scada_V_desv": 0.23399399403393567,
+    "mse_kf_V_desv": 0.086539546368313,
+    "rmse_scada_V_medio": 2.2278450386320223,
+    "rmse_kf_V_medio": 0.7172772515997653,
+    "rmse_scada_V_desv": 0.0522143325943312,
+    "rmse_kf_V_desv": 0.058782299399419626,
+    "reduccion_mse_V_pct": 89.57155611812193,
+    "reduccion_rmse_V_pct": 67.80398819658483,
+    "rmse_dif_finitas_medio": 3.689056922547205,
+    "rmse_kf_Vdot_medio": 0.067362420517203,
+    "reduccion_rmse_Vdot_pct": 98.17399346414284,
+    "inferencia_V": {
+      "M": 50,
+      "media_diferencia": 1.510567787032257,
+      "desv_diferencia": 0.07898271160170883,
+      "error_estandar": 0.011169842194013943,
+      "t_estadistico": 135.23626930394673,
+      "gl": 49,
+      "p_unilateral": 5.1513754931622695e-65,
+      "ic95_inferior": 1.4881211487565251,
+      "ic95_superior": 1.5330144253079887,
+      "shapiro_W": 0.9459250757672177,
+      "shapiro_p": 0.023263986670239437,
+      "normalidad_no_rechazada": false,
+      "wilcoxon_W": 1275.0,
+      "wilcoxon_p": 8.881784197001252e-16,
+      "cohen_d": 19.125296617438178,
+      "alpha": 0.05,
+      "rechaza_H0": true
+    },
+    "inferencia_Vdot": {
+      "M": 50,
+      "media_diferencia": 3.621694502030002,
+      "desv_diferencia": 0.08641219239535379,
+      "error_estandar": 0.012220529443990255,
+      "t_estadistico": 296.3615053365023,
+      "gl": 49,
+      "p_unilateral": 1.0922308371322362e-81,
+      "ic95_inferior": 3.5971364286747507,
+      "ic95_superior": 3.6462525753852537,
+      "shapiro_W": 0.9832682834205327,
+      "shapiro_p": 0.6953741236826406,
+      "normalidad_no_rechazada": true,
+      "wilcoxon_W": 1275.0,
+      "wilcoxon_p": 8.881784197001252e-16,
+      "cohen_d": 41.9118460212188,
+      "alpha": 0.05,
+      "rechaza_H0": true
+    }
+  },
+  "sensibilidad_degradacion": [
+    {
+      "R": 1.0,
+      "replicas": 50,
+      "sigma_sensor_m3": 1.0,
+      "mse_scada_m6": 0.9931930651910045,
+      "mse_kf_m6": 0.16267964808098095,
+      "rmse_scada_m3": 0.9963225899433692,
+      "rmse_kf_m3": 0.40260376669593717,
+      "reduccion_mse_pct": 83.62054128421693,
+      "reduccion_rmse_pct": 59.59102295183117
+    },
+    {
+      "R": 5.0,
+      "replicas": 50,
+      "sigma_sensor_m3": 2.23606797749979,
+      "mse_scada_m6": 4.965965325955023,
+      "mse_kf_m6": 0.5178729072107423,
+      "rmse_scada_m3": 2.2278450386320223,
+      "rmse_kf_m3": 0.7172772515997653,
+      "reduccion_mse_pct": 89.57155611812193,
+      "reduccion_rmse_pct": 67.80398819658483
+    },
+    {
+      "R": 20.0,
+      "replicas": 50,
+      "sigma_sensor_m3": 4.47213595499958,
+      "mse_scada_m6": 19.863861303820087,
+      "mse_kf_m6": 1.4315361705466179,
+      "rmse_scada_m3": 4.455690077264045,
+      "rmse_kf_m3": 1.1908907650529383,
+      "reduccion_mse_pct": 92.79326336077813,
+      "reduccion_rmse_pct": 73.2725852920141
+    },
+    {
+      "R": 50.0,
+      "replicas": 50,
+      "sigma_sensor_m3": 7.0710678118654755,
+      "mse_scada_m6": 49.659653259550225,
+      "mse_kf_m6": 2.8126514744472852,
+      "rmse_scada_m3": 7.045064595983004,
+      "rmse_kf_m3": 1.6675826316996893,
+      "reduccion_mse_pct": 94.33614354947922,
+      "reduccion_rmse_pct": 76.32977513576637
+    },
+    {
+      "R": 100.0,
+      "replicas": 50,
+      "sigma_sensor_m3": 10.0,
+      "mse_scada_m6": 99.31930651910045,
+      "mse_kf_m6": 4.695406126992363,
+      "rmse_scada_m3": 9.963225899433693,
+      "rmse_kf_m3": 2.1523022397858242,
+      "reduccion_mse_pct": 95.27241349989754,
+      "reduccion_rmse_pct": 78.3975364855658
+    },
+    {
+      "R": 200.0,
+      "replicas": 50,
+      "sigma_sensor_m3": 14.142135623730951,
+      "mse_scada_m6": 198.6386130382009,
+      "mse_kf_m6": 7.854202477788412,
+      "rmse_scada_m3": 14.090129191966009,
+      "rmse_kf_m3": 2.779335372080205,
+      "reduccion_mse_pct": 96.0459840321791,
+      "reduccion_rmse_pct": 80.27459270093178
+    },
+    {
+      "R": 400.0,
+      "replicas": 50,
+      "sigma_sensor_m3": 20.0,
+      "mse_scada_m6": 397.2772260764017,
+      "mse_kf_m6": 13.174562123284,
+      "rmse_scada_m3": 19.926451798867387,
+      "rmse_kf_m3": 3.591818121828174,
+      "reduccion_mse_pct": 96.68378621815327,
+      "reduccion_rmse_pct": 81.97462268705394
+    }
+  ],
+  "sensibilidad_desajuste_QR": {
+    "factores": [
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "replicas": 50,
+    "malla_rmse_m3": [
+      [
+        0.7254577459116043,
+        0.9416995488241124,
+        1.8423155164515712,
+        3.967468779105693,
+        8.038767422609322
+      ],
+      [
+        0.8506771593596549,
+        0.7229856443379533,
+        0.9372678263117373,
+        1.8474124680193382,
+        4.068125767655406
+      ],
+      [
+        1.194208656408488,
+        0.8485998749457794,
+        0.7172772515997653,
+        0.940823273015002,
+        1.928629385641765
+      ],
+      [
+        1.7498403408330325,
+        1.192807852619335,
+        0.8439348543897037,
+        0.7210587179125006,
+        1.0606839749265802
+      ],
+      [
+        2.138144764142146,
+        1.7491261141925214,
+        1.1899735493031232,
+        0.846716842939085,
+        0.850292353157745
+      ]
+    ],
+    "rmse_sintonizacion_perfecta_m3": 0.7172772515997653,
+    "rmse_scada_crudo_m3": 2.2278450386320223,
+    "peor_caso_m3": 8.038767422609322,
+    "mejor_caso_m3": 0.7172772515997653,
+    "combinaciones_peores_que_crudo": 3,
+    "combinaciones_totales": 25
+  }
+}

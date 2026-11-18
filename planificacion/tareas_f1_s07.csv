@@ -1,0 +1,29 @@
+﻿ID,Tarea,Objetivo,Prioridad,Depende de,Responsable,Inicio,Término,Semanas,Estado,Evidencia
+T01,Revisión del anteproyecto contra el código y las fuentes,—,Alta,,Daniel Prado,2026-09-30,2026-10-06,S1,Hecho,Anexo C del informe
+T02,"Evaluación diagnóstica, Fase 0",—,Alta,T01,Daniel Prado,2026-09-30,2026-10-06,S1,Hecho,f0_s01_Diagnostico_DPrado.pdf
+T03,"Foro colaborativo, Formativa 1",—,Media,T02,Daniel Prado,2026-10-07,2026-10-13,S2,Hecho,Publicación en el foro de Canvas
+T04,Corregir la cita y precisar el objetivo; alinear ecuaciones y código; retirar la extensibilidad (A1),"OG, OE2",Alta,T02,Daniel Prado,2026-10-07,2026-10-20,S2-S3,Hecho,"Secciones 3, 5 y 10 del informe"
+T05,"Respaldar los parámetros: ficha del sensor, geometría, supuestos (A2)",OE1,Alta,T02,Daniel Prado,2026-10-07,2026-10-27,S2-S4,Hecho,Tablas de parámetros (sección 10)
+T06,"Ampliar el estado del arte y el marco teórico (A3, A8)",OE1-OE4,Alta,T02,Daniel Prado,2026-10-14,2026-10-27,S3-S4,Hecho,Secciones 6 y 8 del informe; Anexo A
+T07,Prototipo de la planta independiente y del sensor con discrepancias (A4b),OE2,Alta,T01,Daniel Prado,2026-09-30,2026-10-20,S1-S3,Hecho,Código estimacion_tolva (planta y sensor)
+T08,Verificación del prototipo del bloque B,OE3,Alta,T07,Daniel Prado,2026-10-14,2026-10-20,S3,Hecho,Tabla de verificación del bloque B
+T09,Informe y artículo: Formativa 2 (A7),Prod.,Alta,T04-T08,Daniel Prado,2026-10-14,2026-10-20,S3,Hecho,"f1_s03_informe_DPrado.pdf, f1_s03_paper_DPrado.pdf"
+T10,Límites físicos y re-ejecución del experimento del anteproyecto (A4a),"OE2, OE4",Alta,"T04, T05",Daniel Prado,2026-10-21,2026-10-27,S4,Hecho,reejecucion_limites.py; sección 14.10 del informe
+T11,Formular los objetivos del segundo 50 % sobre la re-ejecución,OE5-OE7,Alta,T10,Daniel Prado (validación: docente guía),2026-10-21,2026-10-27,S4,Hecho,Sección 5.5 del informe; validación en la exposición
+T12,"Informe, artículo y PPT al 70 %: Sumativa 1 (A7, A8)",Prod.,Alta,T09-T11,Daniel Prado,2026-10-21,2026-10-27,S4,Hecho,"f1_s04_informe_dprado.pdf, f1_s04_articulo_dprado.pdf, f1_s04_presentacion_dprado.pptx"
+T13,Publicar el repositorio del código con licencia,OE3,Alta,"T08, T10",Daniel Prado,2026-10-21,2026-11-17,S4-S7,Por hacer,Enlace al repositorio
+T24,"Incorporar la retroalimentación preliminar: pregunta, objetivo general, OE1, OE5 a OE7, criterio de alarma y remedio","OG, OE1, OE5-OE7",Alta,T12,Daniel Prado,2026-10-28,2026-11-03,S5,Hecho,"Informe corregido (Sumativa 1); secciones 4, 5, 8.7 y 13.8"
+T25,Obtener y leer los textos completos de los trabajos más cercanos (A8),OE1-OE7,Alta,T12,Daniel Prado,2026-10-28,2026-11-24,S5-S8,Por hacer,Matriz bibliográfica actualizada
+T14,"Agregar atípicos, atoros y área variable a la planta (A4b)",OE2,Alta,T07,Daniel Prado,2026-10-14,2026-11-17,S3-S7,Hecho,simulador.py y sensor.py; Tabla 12 (nueve mecanismos)
+T15,"Fijar M con un piloto, calibrar la regresión local y ejecutar B0 a B5 (A4b)",OE5,Alta,"T14, T24, T26",Daniel Prado,2026-11-04,2026-11-17,S6-S7,Hecho,resultados.json (MD5 04407f4a...); Tablas 24-26 del informe
+T16,Formativa 3: ejecución y análisis preliminar,Prod.,Alta,T14,Daniel Prado,2026-11-04,2026-11-10,S6,[Hecho / No entregada],Entrega Formativa 3
+T26,"Incorporar la retroalimentación final de la Sumativa 1: conteo de falsas alarmas, número de corridas, restricción sobre la tasa, coherencia, título y resumen del artículo","OE5-OE7, Prod.",Alta,T12,Daniel Prado,2026-11-11,2026-11-17,S7,Hecho,Anexo C del informe (bloque de la retroalimentación final)
+T27,Declaración de uso de IA junto a la de originalidad (A9),Prod.,Alta,T12,Daniel Prado,2026-11-11,2026-11-17,S7,En revisión,Página 2 del informe; agradecimientos del artículo
+T28,Enlace al tablero y capturas fechadas por hito (A9),Prod.,Alta,T12,Daniel Prado,2026-11-11,2026-11-17,S7,Por hacer,Sección 19.1 y Anexo D del informe
+T17,"Sumativa 2: informe, artículo y PPT al 90 % (A7)",Prod.,Alta,"T15, T26",Daniel Prado,2026-11-11,2026-11-17,S7,En revisión,"f1_s07_informe_dprado.pdf, f1_s07_articulo_dprado.pdf, f1_s07_presentacion_dprado.pptx"
+T18,Consistencia por mecanismo y alarma con el NIS (A5),OE6,Alta,"T15, T24",Daniel Prado,2026-11-11,2026-12-01,S7-S9,En curso,Tabla 27 del informe (avance); tabla completa en la Sumativa 3
+T19,Filtro de Kalman con restricciones de estado para el vaciado (A6),OE7,Alta,"T15, T18",Daniel Prado,2026-11-18,2026-12-01,S8-S9,Por hacer,Pérdida recuperada con restricciones (OE7)
+T20,Discusión y conclusiones; Formativa 4,Prod.,Alta,"T18, T19",Daniel Prado,2026-11-25,2026-12-01,S9,Por hacer,Entrega Formativa 4
+T21,"Sumativa 3: informe y artículo al 100 % (A7, A8)",Prod.,Alta,T20,Daniel Prado,2026-12-02,2026-12-08,S10,Por hacer,Entrega Sumativa 3
+T22,Ajustes finales del informe y del artículo,Prod.,Media,T21,Daniel Prado,2026-12-09,2026-12-15,S11,Por hacer,Versión final
+T23,"Preparar y rendir la defensa, Fase 2",Prod.,Alta,T22,Daniel Prado,2026-12-16,2026-12-29,S12-S13,Por hacer,Examen de título
