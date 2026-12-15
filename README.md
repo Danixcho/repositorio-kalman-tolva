@@ -1,13 +1,13 @@
 # Módulo de estimación de estados con filtro de Kalman para la tolva de un chancador primario
 
-Código y resultados del Proyecto de Investigacion de Ingeniería Civil Informática
+Código y resultados del Proyecto de Título de Ingeniería Civil Informática
 (Universidad Andrés Bello, 2026). El módulo estima el volumen de mineral en la tolva
 de alimentación de un chancador primario y su tasa de extracción a partir de una
 medición de nivel ruidosa, como capa de consistencia de datos de un gemelo digital
 conceptual. Se evalúa mediante simulación Monte Carlo.
 
 **Autor:** Daniel Alejandro Prado Correa
-**Asignatura:** Proyecto de Investigacion – Proyecto de Investigación (ACIF1122)
+**Asignatura:** Proyecto de Título – Proyecto de Investigación (ACIF1122)
 **Docente guía:** Omar Iván Salinas Silva
 
 > **Alcance.** Todo lo que contiene este repositorio proviene de simulación. Ningún
@@ -42,7 +42,8 @@ repositorio-kalman-tolva/
 │   ├── experimentos.py ...          protocolo, verificación, evaluación y alarma
 │   └── resultados/                  JSON, manifiesto MD5, figuras y tablas (es / en)
 └── planificacion/
-    └── tareas_f1_s07.csv            tareas T01 a T28 del proyecto (tablero)
+    ├── tareas_f1_s07.csv            tareas T01 a T28 (Sumativa 2, semana 7)
+    └── tareas_f1_s08.csv            tareas T01 a T30 con prioridad y dependencias (semana 8)
 ```
 
 Cada bloque tiene su propio README con la descripción de cada archivo.
@@ -77,6 +78,11 @@ cd bloque_b_planta_independiente
 python main.py                        # verificación, experimentos B0 a B5, figuras y manifiesto MD5
 python tablas_b.py                    # tablas y cifras del informe y del artículo
 python verificar_reproducibilidad.py  # dos ejecuciones independientes y comparación MD5
+python desglose_alarma.py             # desglose exploratorio de la detección en B0 (unos 20 s)
+python oe7_restricciones.py           # OE7: filtro con restricciones de estado (unos 15 s)
+python oe6_deteccion_niveles.py       # OE6: detección en los 34 niveles, con Holm (alrededor de 1 min)
+python tablas_oe.py                   # tablas y valores de OE6 y OE7
+python verificacion_cierre_s3.py      # verificación de cierre de la Sumativa 3 (unos 8 s)
 ```
 
 En el bloque B, `main.py` ejecuta primero ocho pruebas de verificación del filtro y se
@@ -112,12 +118,38 @@ positivos: el filtro tiene menor error; IC 95 % bootstrap pareado):
 - Con atoros (extracción detenida), el filtro pierde entre 24 y 30 % en el volumen
   frente a la regresión local. Con ruido coloreado, ruido mayor en las descargas y
   atípicos, su ventaja aumenta.
-- Alarma con el NIS (umbral fijado antes de ejecutar): 0,93 % de falsas alarmas
-  [0,78; 1,09] (meta ≤ 1 %); detecta el 91 % de los vaciados (retardo mediano de
-  29 s) y el 100 % de los atoros (30 s); no detecta la deriva del sensor.
+- Alarma con el NIS (umbral y forma de contar fijados antes de ejecutar): 0,93 % de
+  falsas alarmas por instante [0,78; 1,09] (meta ≤ 1 %) y 2,1 episodios falsos
+  por hora. Su medida principal, la detección por instante, es baja: la alarma
+  cubre el 23,5 % de los instantes con pérdida de consistencia. Como complemento,
+  marca el comienzo del vaciado en el 91 % de las corridas (retardo mediano de 29 s)
+  y de todos los atoros (30 s). No detecta la deriva del sensor. El NIS señala el
+  comienzo de la pérdida, pero no su duración (desglose exploratorio en
+  `desglose_alarma.py`).
 
 La interpretación de estos resultados está en el informe de la Sumativa 2
 (secciones de resultados y de discusión).
+
+## Sumativa 3 (diciembre de 2026): OE6, OE7 y verificación de cierre
+
+- **OE6, detección con el NIS.** La alarma, fijada antes de ejecutar, tiene 0,93 % de
+  falsas alarmas en B0 y cubre el 23,5 % de los instantes con pérdida (resultado
+  preespecificado). La verificación de cierre mostró que la referencia de pérdida (NEES
+  medio de 60 s sobre χ²₀,₉₉(120)/60) supone valores independientes, pero el error está
+  autocorrelacionado (0,98): en un filtro ideal marca el 25,1 % de los instantes. Con la
+  referencia calibrada en ese filtro ideal (percentil 99 = 7,51), la detección por
+  instante en B0 es de 69,6 %, con 1,06 % de falsas alarmas. El inicio del vaciado se
+  marca en el 78,5 % de los casos dentro de 60 s, frente a 5,2 % por azar.
+- **OE7, filtro con restricciones.** La proyección preespecificada (ponderada por P⁻¹)
+  recupera la pérdida frente a la regresión local, pero no frente a una regresión local
+  recortada a los mismos límites (−8,6 % en V y −29,7 % en e). Realimentar el volumen
+  recortado a [0, V_max] y saturar la tasa en la salida supera a esa regresión en 40,5 %
+  en V y 59,0 % en e, con NEES de 3,2; confirmado con la semilla maestra 2027 (40,1 % y
+  58,3 %). Es una variante exploratoria, definida después de ver los resultados.
+- Todo lo anterior lo reproduce `bloque_b_planta_independiente/verificacion_cierre_s3.py`,
+  que escribe `resultados/verificacion_cierre_s3.json`. Ver también
+  `bloque_b_planta_independiente/LEEME_S3.md`.
+- La planificación actualizada al 15 de diciembre está en `planificacion/tareas_f2_s13.csv`.
 
 ## Uso de inteligencia artificial
 

@@ -128,18 +128,58 @@ def t_b0_vaciado(R: dict) -> str:
     return T.tabular("@{}>{\\raggedright\\arraybackslash}p{4.6cm}llrr@{}", cab, filas, reglas=[2])
 
 
+def _es_nominal_repetida(f: dict) -> bool:
+    """B1 con sigma_v = 10 y B2 con q_e x 1 repiten la condicion nominal B0."""
+    return (f["cond"] == "B1" and f["nivel"] == 10.0) or (f["cond"] == "B2" and f["nivel"] == 1.0)
+
+
+def holm(R: dict) -> dict:
+    """Ajuste de Holm sobre la familia de pruebas de Wilcoxon de la Tabla de B0 a B5.
+
+    La familia son las condiciones distintas (B0 y los niveles que no repiten B0) por
+    dos variables (volumen y tasa). Devuelve {(cond, mecanismo, nivel, var): p_ajustado}
+    y el resumen de la familia. Se agrego tras la retroalimentacion de la Sumativa 2.
+    """
+    pruebas = []
+    for f in R["B"]:
+        if _es_nominal_repetida(f):
+            continue
+        for var in ("V", "e"):
+            pruebas.append(((f["cond"], f["mecanismo"], f["nivel"], var), f[f"{var}_vs_rl"]["p_wilcoxon"]))
+    m = len(pruebas)
+    orden = sorted(range(m), key=lambda i: pruebas[i][1])
+    ajust, acum = {}, 0.0
+    for rango, i in enumerate(orden):
+        acum = max(acum, min(1.0, (m - rango) * pruebas[i][1]))
+        ajust[pruebas[i][0]] = acum
+    crudas = sum(p < 0.05 for _, p in pruebas)
+    tras = sum(ajust[k] < 0.05 for k, _ in pruebas)
+    pierden = [k for k, p in pruebas if p < 0.05 <= ajust[k]]
+    return {"ajust": ajust, "m": m, "crudas": crudas, "holm": tras, "pierden": pierden}
+
+
 def t_resumen(R: dict) -> str:
-    """Indicador de OE5 (longtable, informe)."""
+    """Indicador de OE5 (longtable, informe). Marca con daga los p que no resisten Holm."""
+    H = holm(R)["ajust"]
     out = []
     prev = None
     for f in R["B"]:
         if prev is not None and f["cond"] != prev:
             out.append("\\midrule")
         prev = f["cond"]
+
+        def pv(var):
+            p = f[f"{var}_vs_rl"]["p_wilcoxon"]
+            k = (f["cond"], f["mecanismo"], f["nivel"], var)
+            if _es_nominal_repetida(f):
+                k = ("B0", "nominal", "---", var)
+            marca = "\\textsuperscript{\\dag}" if (p < 0.05 <= H[k]) else ""
+            return T.pval(p) + marca
+
         out.append(" & ".join([
             f["cond"], etiqueta(f), T.pct(f["V_vs_cruda"]["reduccion"]),
-            red_ic(f["V_vs_rl"]), T.pval(f["V_vs_rl"]["p_wilcoxon"]),
-            red_ic(f["e_vs_rl"]), T.pval(f["e_vs_rl"]["p_wilcoxon"]),
+            red_ic(f["V_vs_rl"]), pv("V"),
+            red_ic(f["e_vs_rl"]), pv("e"),
             T.num(f["nis"], 2)]) + " \\\\")
     return "\n".join(out) + "\n"
 
@@ -165,40 +205,70 @@ def t_resumen_paper(R: dict) -> str:
     return T.tabular("@{}llrllr@{}", cab, filas, reglas=reglas)
 
 
-def t_alarma(R: dict) -> str:
-    E2, E4, B4 = R["E2"], R["E4"], R["B4_atoros"]
-    al = E2["alarma"]
-    fa = al["falsas_alarmas_ic"]
+def _alarma_mecanismos(R: dict) -> list:
+    """Filas de deteccion por mecanismo: (clave, fila de R['B'], retardo o None)."""
     idx = {(f["cond"], f["mecanismo"], f["nivel"]): f for f in R["B"]}
+    B4 = R["B4_atoros"]
     ia = B4["duraciones_s"].index(300.0)
-    rv, re4, ra = E2["retardo_vaciado"], E4["retardo_alarma"], B4["retardo_alarma"][ia]
+    return [
+        ("vac", idx[("B0", "nominal", "---")], R["E2"]["retardo_vaciado"]),
+        ("esc", idx[("B4", "escalon", 0.75)], R["E4"]["retardo_alarma"]),
+        ("ato", idx[("B4", "atoro_s", 300.0)], B4["retardo_alarma"][ia]),
+        ("der", idx[("B3", "deriva_total", 20.0)], None),
+    ]
+
+
+def t_alarma(R: dict) -> str:
+    """Avance de OE6. La deteccion por instante es la medida fijada en la Seccion de
+    criterios; la fraccion de corridas detectadas y el retardo son complementarios."""
+    al = R["E2"]["alarma"]
+    fa = al["falsas_alarmas_ic"]
 
     def ret(r):
-        if r["retardo_mediano_s"] is None:
+        if r is None or r["retardo_mediano_s"] is None:
             return "---"
         return f"{T.num(r['retardo_mediano_s'], 0)} ({T.num(r['retardo_p90_s'], 0)})"
 
-    filas = [
-        [tr("B0: falsas alarmas (meta $\\leq 1$\\,\\%)", "B0: false alarms (target $\\leq 1$\\,\\%)"),
-         f"{T.pct(fa['media'], 2, False)} {T.ic(fa['ic_inf'], fa['ic_sup'], lambda x: T.pct(x, 2, False))}",
-         "---", "---"],
-        [tr("B0: episodios falsos por hora", "B0: false episodes per hour"),
-         T.num(al["episodios_falsos_por_hora"], 1), "---", "---"],
-        [tr("B0: corridas con al menos una falsa alarma", "B0: runs with at least one false alarm"),
-         T.pct(al["corridas_con_falsa_alarma"], 0, False), "---", "---"],
-        [tr("Vaciado de la tolva (B0)", "Hopper emptying (B0)"), "---",
-         T.pct(rv["detectadas"], 0, False) + f" ({rv['corridas']})", ret(rv)],
-        [tr("Caída de 25\\,\\% de la capacidad (B4)", "25\\,\\% capacity drop (B4)"), "---",
-         T.pct(re4["detectadas"], 0, False) + f" ({re4['corridas']})", ret(re4)],
-        [tr("Atoro de 300\\,s (B4)", "300\\,s blockage (B4)"), "---",
-         T.pct(ra["detectadas"], 0, False) + f" ({ra['corridas']})", ret(ra)],
-        [tr("Deriva de 20\\,m$^3$/h (B3)", "Drift 20\\,m$^3$/h (B3)"),
-         tr("NIS ", "NIS ") + T.num(idx[("B3", "deriva_total", 20.0)]["nis"], 2) +
-         tr("; NEES ", "; NEES ") + T.num(idx[("B3", "deriva_total", 20.0)]["nees"], 0), "---", "---"],
-    ]
-    cab = [tr("Mecanismo o indicador & Valor [\\%] & Detectadas [\\%] & Retardo [s]",
-              "Mechanism or indicator & Value [\\%] & Detected [\\%] & Delay [s]")]
-    return T.tabular("@{}>{\\raggedright\\arraybackslash}p{5.4cm}lll@{}", cab, filas, reglas=[2])
+    def det(r):
+        if r is None:
+            return "---"
+        return T.pct(r["detectadas"], 0, False) + f" ({r['corridas']})"
+
+    nombres = {
+        "vac": tr("Vaciado de la tolva (B0)", "Hopper emptying (B0)"),
+        "esc": tr("Caída de 25\\,\\% de la capacidad (B4)", "25\\,\\% capacity drop (B4)"),
+        "ato": tr("Atoro de 300\\,s (B4)", "300\\,s blockage (B4)"),
+        "der": tr("Deriva de 20\\,m$^3$/h (B3)", "Drift 20\\,m$^3$/h (B3)"),
+    }
+    ep = al["episodios_falsos_por_hora"]
+    L = []
+    ancho = tr("5.4cm", "2.3cm")  # el artículo va a una columna IEEE, sin reescalar
+    L.append("\\begin{tabular}{@{}>{\\raggedright\\arraybackslash}p{" + ancho + "}rrrr@{}}")
+    L.append("\\toprule")
+    L.append(tr("\\multicolumn{5}{@{}l}{\\textit{(a) Falsas alarmas en B0}} \\\\",
+                "\\multicolumn{5}{@{}l}{\\textit{(a) False alarms in B0}} \\\\"))
+    L.append(tr("Tasa por instante (meta $\\leq 1$\\,\\%)", "Per-instant rate (target $\\leq 1$\\,\\%)")
+             + f" & \\multicolumn{{4}}{{l}}{{{T.pct(fa['media'], 2, False)}\\,\\% "
+             + f"{T.ic(fa['ic_inf'], fa['ic_sup'], lambda x: T.pct(x, 2, False))}}} \\\\")
+    L.append(tr("Episodios falsos por hora", "False episodes per hour")
+             + f" & \\multicolumn{{4}}{{l}}{{{T.num(ep, 1)} "
+             + tr(f"(uno cada {T.num(60 / ep, 0)} min)", f"(one every {T.num(60 / ep, 0)} min)") + "} \\\\")
+    L.append(tr("Corridas con al menos una falsa alarma", "Runs with at least one false alarm")
+             + f" & \\multicolumn{{4}}{{l}}{{{T.pct(al['corridas_con_falsa_alarma'], 0, False)}\\,\\%}} \\\\")
+    L.append("\\midrule")
+    L.append(tr("\\multicolumn{5}{@{}l}{\\textit{(b) Detección por mecanismo}} \\\\",
+                "\\multicolumn{5}{@{}l}{\\textit{(b) Detection by mechanism}} \\\\"))
+    L.append(tr("Mecanismo & \\makecell[r]{Instantes\\\\con pérdida [\\%]} & \\makecell[r]{Detección por\\\\instante [\\%]} & "
+                "\\makecell[r]{Corridas\\\\detectadas [\\%]} & \\makecell[r]{Retardo\\\\{[s]}} \\\\",
+                "Mechanism & \\makecell[r]{Instants\\\\with loss [\\%]} & \\makecell[r]{Per-instant\\\\detection [\\%]} & "
+                "\\makecell[r]{Runs\\\\detected [\\%]} & \\makecell[r]{Delay\\\\{[s]}} \\\\"))
+    L.append("\\midrule")
+    for clave, f, r in _alarma_mecanismos(R):
+        L.append(" & ".join([nombres[clave], T.pct(f["perdida"], 1, False), T.pct(f["deteccion"], 1, False),
+                             det(r), ret(r)]) + " \\\\")
+    L.append("\\bottomrule")
+    L.append("\\end{tabular}")
+    return "\n".join(L) + "\n"
 
 
 # ------------------------------------------------------------------ valores
@@ -271,6 +341,31 @@ def valores(R: dict) -> str:
     ia = R["B4_atoros"]["duraciones_s"].index(300.0)
     ra = R["B4_atoros"]["retardo_alarma"][ia]
     put("al.ato.det", T.pct(ra["detectadas"], 0, False)); put("al.ato.ret", T.num(ra["retardo_mediano_s"], 0))
+    # deteccion por instante (medida fijada en la Seccion de criterios) y su contexto
+    for clave, f, _r in _alarma_mecanismos(R):
+        put(f"al.{clave}.inst", T.pct(f["deteccion"], 1, False))
+        put(f"al.{clave}.perd", T.pct(f["perdida"], 1, False))
+        put(f"al.{clave}.activa", T.pct(f["alarma_instantes"], 1, False))
+    put("al.ep.min", T.num(60 / al["episodios_falsos_por_hora"], 0))
+    put("al.ep.turno", T.num(12 * al["episodios_falsos_por_hora"], 0))
+    # comparaciones multiples (Holm), agregado tras la retroalimentacion de la Sumativa 2
+    H = holm(R)
+    put("holm.m", str(H["m"])); put("holm.cond", str(H["m"] // 2))
+    put("holm.crudas", str(H["crudas"])); put("holm.ajust", str(H["holm"]))
+    put("holm.pierden", str(len(H["pierden"])))
+    # desglose exploratorio de la deteccion por instante en B0 (desglose_alarma.py)
+    fd = RES / "desglose_alarma_b0.json"
+    if fd.exists():
+        D = json.loads(fd.read_text(encoding="utf-8"))
+        for clave, blq in (("sinvac", D["por_corrida"]["sin_vaciado"]),
+                           ("convac", D["por_corrida"]["con_vaciado"]),
+                           ("sat", D["por_momento"]["durante_saturacion"]),
+                           ("post", D["por_momento"]["30_min_despues_de_saturar"]),
+                           ("leve", D["por_severidad_nees60"]["2.65-5"]),
+                           ("grave", D["por_severidad_nees60"]["100-inf"])):
+            put(f"ds.{clave}.frac", T.pct(blq["fraccion_de_la_perdida"], 0, False))
+            put(f"ds.{clave}.det", T.pct(blq["deteccion_por_instante"], 0, False))
+        put("ds.sinvac.activa", T.pct(D["alarma_activa"]["sin_vaciado"], 1, False))
     # condiciones seleccionadas
     idx = {(f["cond"], f["mecanismo"], f["nivel"]): f for f in R["B"]}
 

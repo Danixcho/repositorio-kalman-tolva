@@ -1,0 +1,55 @@
+{
+  "nota": "Exploratorio, posterior a la Sumativa 2; no reemplaza el resultado prerregistrado.",
+  "deteccion_por_instante_B0": 0.23456739353189332,
+  "por_corrida": {
+    "sin_vaciado": {
+      "fraccion_de_la_perdida": 0.5129694552109143,
+      "deteccion_por_instante": 0.06780238500851789
+    },
+    "con_vaciado": {
+      "fraccion_de_la_perdida": 0.4870305447890857,
+      "deteccion_por_instante": 0.4102141912240705
+    }
+  },
+  "por_momento": {
+    "durante_saturacion": {
+      "fraccion_de_la_perdida": 0.0676008649730467,
+      "deteccion_por_instante": 0.9531075737605191
+    },
+    "30_min_despues_de_saturar": {
+      "fraccion_de_la_perdida": 0.30808324851525526,
+      "deteccion_por_instante": 0.4134195041101681
+    },
+    "resto_corridas_con_vaciado": {
+      "fraccion_de_la_perdida": 0.11134643130078375,
+      "deteccion_por_instante": 0.0717429441999323
+    }
+  },
+  "por_severidad_nees60": {
+    "2.65-5": {
+      "fraccion_de_la_perdida": 0.612715515025651,
+      "deteccion_por_instante": 0.07568054320407627
+    },
+    "5-20": {
+      "fraccion_de_la_perdida": 0.19761070044311022,
+      "deteccion_por_instante": 0.13504326864713942
+    },
+    "20-100": {
+      "fraccion_de_la_perdida": 0.06044530347736985,
+      "deteccion_por_instante": 0.6988320671277922
+    },
+    "100-inf": {
+      "fraccion_de_la_perdida": 0.12922848105386892,
+      "deteccion_por_instante": 0.9229361690843035
+    }
+  },
+  "alarma_activa": {
+    "con_vaciado": 0.11554233928065703,
+    "sin_vaciado": 0.011157167530224525,
+    "durante_saturacion": 0.5883232786558309
+  },
+  "nees60_mediana": {
+    "durante_saturacion": 218.35111502297684,
+    "sin_vaciado": 1.5353152913681174
+  }
+}

@@ -1,14 +1,16 @@
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.4cm}lll@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.4cm}rrrr@{}}
 \toprule
-Mecanismo o indicador & Valor [\%] & Detectadas [\%] & Retardo [s] \\
+\multicolumn{5}{@{}l}{\textit{(a) Falsas alarmas en B0}} \\
+Tasa por instante (meta $\leq 1$\,\%) & \multicolumn{4}{l}{0{,}93\,\% [0{,}78;\,1{,}09]} \\
+Episodios falsos por hora & \multicolumn{4}{l}{2{,}1 (uno cada 28 min)} \\
+Corridas con al menos una falsa alarma & \multicolumn{4}{l}{59\,\%} \\
 \midrule
-B0: falsas alarmas (meta $\leq 1$\,\%) & 0{,}93 [0{,}78;\,1{,}09] & --- & --- \\
-B0: episodios falsos por hora & 2{,}1 & --- & --- \\
-B0: corridas con al menos una falsa alarma & 59 & --- & --- \\
+\multicolumn{5}{@{}l}{\textit{(b) Detección por mecanismo}} \\
+Mecanismo & \makecell[r]{Instantes\\con pérdida [\%]} & \makecell[r]{Detección por\\instante [\%]} & \makecell[r]{Corridas\\detectadas [\%]} & \makecell[r]{Retardo\\{[s]}} \\
 \midrule
-Vaciado de la tolva (B0) & --- & 91 (107) & 29 (205) \\
-Caída de 25\,\% de la capacidad (B4) & --- & 50 (300) & 100 (510) \\
-Atoro de 300\,s (B4) & --- & 100 (300) & 30 (39) \\
-Deriva de 20\,m$^3$/h (B3) & NIS 1{,}06; NEES 107 & --- & --- \\
+Vaciado de la tolva (B0) & 29{,}5 & 23{,}5 & 91 (107) & 29 (205) \\
+Caída de 25\,\% de la capacidad (B4) & 29{,}2 & 15{,}3 & 50 (300) & 100 (510) \\
+Atoro de 300\,s (B4) & 37{,}7 & 38{,}9 & 100 (300) & 30 (39) \\
+Deriva de 20\,m$^3$/h (B3) & 97{,}5 & 11{,}3 & --- & --- \\
 \bottomrule
 \end{tabular}
