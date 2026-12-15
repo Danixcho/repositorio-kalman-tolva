@@ -25,8 +25,9 @@ Sección 10 del informe. Los resultados no constituyen evidencia de desempeño i
 | `main.py` | — | Orquestador: verifica, ejecuta, guarda, grafica y escribe el manifiesto MD5. |
 | `figuras.py` | — | Regenera las figuras desde los resultados guardados, sin volver a simular. |
 | `tablas.py` | — | Tablas LaTeX del prototipo de octubre (experimentos E1 a E4). |
-| `tablas_b.py` | — | Tablas, cifras (`valores_b.tex`) y figura de reducciones de las condiciones B0 a B5 del informe de la Sumativa 2. |
+| `tablas_b.py` | — | Tablas, cifras (`valores_b.tex`) y figura de reducciones de las condiciones B0 a B5 del informe de la Sumativa 2, con el ajuste de Holm de las pruebas de Wilcoxon y la tabla de la alarma por mecanismo. |
 | `verificar_reproducibilidad.py` | — | Ejecuta el estudio dos veces y compara las sumas MD5. |
+| `desglose_alarma.py` | — | Desglose exploratorio de la detección por instante en B0 (por vaciado, momento y severidad), agregado tras la retroalimentación de la Sumativa 2. Regenera el lote B0 con las mismas semillas y no modifica `resultados.json`. |
 
 ## Ejecución
 
@@ -40,6 +41,7 @@ pip install -r requirements.txt
 python3 main.py                        # estudio completo, ~1 min
 python3 tablas_b.py                    # tablas y figura de B0 a B5 (Sumativa 2)
 python3 verificar_reproducibilidad.py  # dos ejecuciones y comparación MD5
+python3 desglose_alarma.py             # desglose exploratorio de la detección en B0
 ```
 
 `main.py` se detiene sin ejecutar los experimentos si alguna prueba de verificación falla.
@@ -55,6 +57,7 @@ python3 verificar_reproducibilidad.py  # dos ejecuciones y comparación MD5
 | `rendimiento.json` | Tiempo de cómputo por paso (fuera del manifiesto: varía entre ejecuciones). |
 | `figuras_es/`, `figuras_en/` | Figuras en PDF y PNG. |
 | `tablas_b_es/`, `tablas_b_en/` | Tablas LaTeX y cifras del informe y del artículo (generadas por `tablas_b.py`). |
+| `desglose_alarma_b0.json` | Desglose exploratorio de la detección en B0 (generado por `desglose_alarma.py`; fuera del manifiesto). |
 
 ## Reproducibilidad
 

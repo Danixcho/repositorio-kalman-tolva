@@ -1,14 +1,16 @@
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.4cm}lll@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}rrrr@{}}
 \toprule
-Mechanism or indicator & Value [\%] & Detected [\%] & Delay [s] \\
+\multicolumn{5}{@{}l}{\textit{(a) False alarms in B0}} \\
+Per-instant rate (target $\leq 1$\,\%) & \multicolumn{4}{l}{0.93\,\% [0.78,\,1.09]} \\
+False episodes per hour & \multicolumn{4}{l}{2.1 (one every 28 min)} \\
+Runs with at least one false alarm & \multicolumn{4}{l}{59\,\%} \\
 \midrule
-B0: false alarms (target $\leq 1$\,\%) & 0.93 [0.78,\,1.09] & --- & --- \\
-B0: false episodes per hour & 2.1 & --- & --- \\
-B0: runs with at least one false alarm & 59 & --- & --- \\
+\multicolumn{5}{@{}l}{\textit{(b) Detection by mechanism}} \\
+Mechanism & \makecell[r]{Instants\\with loss [\%]} & \makecell[r]{Per-instant\\detection [\%]} & \makecell[r]{Runs\\detected [\%]} & \makecell[r]{Delay\\{[s]}} \\
 \midrule
-Hopper emptying (B0) & --- & 91 (107) & 29 (205) \\
-25\,\% capacity drop (B4) & --- & 50 (300) & 100 (510) \\
-300\,s blockage (B4) & --- & 100 (300) & 30 (39) \\
-Drift 20\,m$^3$/h (B3) & NIS 1.06; NEES 107 & --- & --- \\
+Hopper emptying (B0) & 29.5 & 23.5 & 91 (107) & 29 (205) \\
+25\,\% capacity drop (B4) & 29.2 & 15.3 & 50 (300) & 100 (510) \\
+300\,s blockage (B4) & 37.7 & 38.9 & 100 (300) & 30 (39) \\
+Drift 20\,m$^3$/h (B3) & 97.5 & 11.3 & --- & --- \\
 \bottomrule
 \end{tabular}
